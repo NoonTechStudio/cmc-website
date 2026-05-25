@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── COLOUR SCALE ── */
+  --color-blue-50:  #EEF5FD;
+  --color-blue-100: #D6E8FA;
+  --color-blue-200: #AED0F5;
+  --color-blue-500: #185FA5;
+  --color-blue-600: #145493;
+  --color-blue-700: #0C447C;
+  --color-blue-900: #061E38;
+
+  --color-green-400: #22C896;
+  --color-green-500: #1D9E75;
+  --color-green-700: #0F6E56;
+
+  --color-neutral-50:  #F8F7F3;
+  --color-neutral-100: #F0EEE8;
+  --color-neutral-200: #E2E0D8;
+  --color-neutral-700: #6B6B6B;
+  --color-neutral-900: #1A1A2E;
+
+  /* Brand aliases */
+  --color-brand-primary:    #185FA5;
+  --color-brand-deep:       #0C447C;
+  --color-brand-light:      #EEF5FD;
+  --color-brand-green:      #1D9E75;
+  --color-brand-green-deep: #0F6E56;
+  --color-brand-warm:       #F8F7F3;
+  --color-brand-dark:       #1A1A2E;
+  --color-brand-muted:      #6B6B6B;
+  --color-brand-border:     #E2E0D8;
+  --color-brand-white:      #FFFFFF;
+
+  /* Font families */
+  --font-heading: var(--font-jakarta), system-ui, sans-serif;
+  --font-body:    var(--font-inter), system-ui, sans-serif;
+  --font-mono:    var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* ============================================================
+   BASE
+============================================================ */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #FFFFFF;
+  color: #1A1A2E;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-jakarta), system-ui, sans-serif; }
+
+/* ============================================================
+   KEYFRAMES
+============================================================ */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-up-scale {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%,100% { transform: translate3d(0,    0px, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes blob-a {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -20px) scale(1.05); }
+  66%      { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+@keyframes blob-b {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-25px, 20px) scale(1.03); }
+  66%      { transform: translate(20px, -15px) scale(0.98); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(280%)  skewX(-12deg); }
+}
+
+@keyframes dot-pulse {
+  0%,100% { opacity: 1; transform: scale(1);    }
+  50%      { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes checkmark-draw {
+  from { stroke-dashoffset: 24; opacity: 0; }
+  to   { stroke-dashoffset: 0;  opacity: 1; }
+}
+
+/* ============================================================
+   HERO ENTRANCE — CSS-only, stagger via animation-delay
+============================================================ */
+.anim-hero-badge {
+  animation: fade-down 500ms 200ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.anim-hero-h1 {
+  animation: fade-up 600ms 350ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.anim-hero-sub {
+  animation: fade-up 600ms 550ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.anim-hero-ctas {
+  animation: fade-up-scale 600ms 750ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.anim-hero-trust {
+  animation: slide-in-left 600ms 950ms cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ============================================================
+   GRADIENT MESH BLOBS
+============================================================ */
+.hero-blob-blue {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24,95,165,0.28) 0%, transparent 70%);
+  filter: blur(80px);
+  top: -150px; left: -150px;
+  pointer-events: none;
+  animation: blob-a 20s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-blob-green {
+  position: absolute;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29,158,117,0.22) 0%, transparent 70%);
+  filter: blur(80px);
+  bottom: -100px; right: -80px;
+  pointer-events: none;
+  animation: blob-b 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ============================================================
+   GRADIENT BACKGROUNDS
+============================================================ */
+.bg-gradient-hero  { background: linear-gradient(135deg, #061E38 0%, #0C447C 50%, #185FA5 100%); }
+.bg-gradient-card  { background: linear-gradient(135deg, #EEF5FD 0%, #FFFFFF 100%); }
+.bg-gradient-green { background: linear-gradient(135deg, #1D9E75 0%, #22C896 100%); }
+
+/* ============================================================
+   GRADIENT TEXT
+============================================================ */
+.text-gradient-blue-green {
+  background: linear-gradient(135deg, #185FA5 0%, #22C896 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline;
+}
+
+/* ============================================================
+   SHADOWS
+============================================================ */
+.shadow-card  { box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(24,95,165,0.08); }
+.shadow-hover { box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 20px 48px rgba(24,95,165,0.16); }
+.shadow-glow  { box-shadow: 0 0 0 3px rgba(24,95,165,0.15), 0 8px 32px rgba(24,95,165,0.20); }
+.shadow-green { box-shadow: 0 8px 32px rgba(29,158,117,0.25); }
+
+/* ============================================================
+   FROSTED GLASS
+============================================================ */
+.glass {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.20);
+}
+
+/* ============================================================
+   BUTTON SHIMMER
+============================================================ */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%) skewX(-12deg);
+  animation: shimmer 3.5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   FLOAT ANIMATION
+============================================================ */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ============================================================
+   DOT PULSE
+============================================================ */
+.animate-dot-pulse {
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   MARQUEE
+============================================================ */
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.marquee-container {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* ============================================================
+   CARD HOVER
+============================================================ */
+.card-hover {
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  will-change: transform;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 20px 48px rgba(24,95,165,0.16);
+  border-color: rgba(24,95,165,0.20);
+}
+
+/* ============================================================
+   ICON WRAPPER GLOW
+============================================================ */
+.icon-glow-hover {
+  transition: box-shadow 250ms ease;
+}
+.icon-glow-hover:hover {
+  box-shadow: 0 0 0 3px rgba(24,95,165,0.15), 0 8px 32px rgba(24,95,165,0.20);
+}
+
+/* ============================================================
+   STEP NUMBER GRADIENT
+============================================================ */
+.step-number-gradient {
+  background: linear-gradient(135deg, #185FA5 0%, #22C896 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-weight: 800;
+}
+
+/* ============================================================
+   FAQ SMOOTH ACCORDION (CSS grid approach)
+============================================================ */
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms cubic-bezier(0.16,1,0.3,1);
+}
+.faq-content.open {
+  grid-template-rows: 1fr;
+}
+.faq-content > div {
+  overflow: hidden;
+}
+
+/* ============================================================
+   NAV ACTIVE DOT
+============================================================ */
+.nav-active-dot {
+  position: relative;
+}
+.nav-active-dot::after {
+  content: '';
+  display: block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #185FA5;
+  margin: 2px auto 0;
+}
+
+/* ============================================================
+   CTA FLOATING PARTICLES (pure CSS)
+============================================================ */
+.cta-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cta-particle  { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.07); animation: float 6s ease-in-out infinite; will-change: transform; }
+.cta-particle:nth-child(1) { width: 90px;  height: 90px;  top: 8%;  left: 8%;  animation-delay: 0s;   }
+.cta-particle:nth-child(2) { width: 45px;  height: 45px;  top: 25%; left: 28%; animation-delay: -2s;  }
+.cta-particle:nth-child(3) { width: 65px;  height: 65px;  top: 55%; left: 58%; animation-delay: -4s;  }
+.cta-particle:nth-child(4) { width: 32px;  height: 32px;  top: 72%; left: 18%; animation-delay: -1s;  }
+.cta-particle:nth-child(5) { width: 55px;  height: 55px;  top: 38%; left: 82%; animation-delay: -3s;  }
+.cta-particle:nth-child(6) { width: 75px;  height: 75px;  top: 82%; left: 88%; animation-delay: -5s;  }
+
+/* ============================================================
+   ANIMATED CHECKMARK (comparison / feature ticks)
+============================================================ */
+.check-animated {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkmark-draw 500ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.check-animated-delay-1 { animation-delay: 100ms; }
+.check-animated-delay-2 { animation-delay: 200ms; }
+.check-animated-delay-3 { animation-delay: 300ms; }
+
+/* ============================================================
+   MOBILE MENU — staggered link entrance
+============================================================ */
+.mobile-link-stagger {
+  animation: fade-up 400ms cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F8F7F3; }
+::-webkit-scrollbar-thumb { background: #E2E0D8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #185FA5; }
+
+/* ============================================================
+   FOCUS STYLES — WCAG AA
+============================================================ */
+:focus-visible {
+  outline: 2px solid #185FA5;
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(24,95,165,0.15);
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
